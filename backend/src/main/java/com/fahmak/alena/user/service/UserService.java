@@ -31,7 +31,10 @@ public class UserService {
         user.setPasswordHash(passwordEncoder.encode(password));
         user.setFirstName(firstName);
         user.setLastName(lastName);
-        user.setRole(role);
+        // Self-registration never chooses its own authority: a new account is
+        // always the lowest-privilege role, whatever the request body asked for.
+        // INSTRUCTOR and ADMIN are granted by an admin, not by the caller.
+        user.setRole(Role.STUDENT);
         user.setAuthProvider(com.fahmak.alena.user.entity.AuthProvider.LOCAL);
         user.setRegistrationDate(LocalDateTime.now());
         user.setStatus("ACTIVE");

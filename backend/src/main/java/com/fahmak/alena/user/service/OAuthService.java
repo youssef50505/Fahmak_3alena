@@ -145,7 +145,9 @@ public class OAuthService {
                     newUser.setUsername(email.split("@")[0]);
                     newUser.setFirstName(firstName);
                     newUser.setLastName(lastName);
-                    newUser.setRole(requestedRole != null ? requestedRole : Role.STUDENT);
+                    // A new social account starts at the lowest privilege, whatever the
+                    // client asked for in the request body.
+                    newUser.setRole(Role.STUDENT);
                     newUser.setAuthProvider(provider);
                     newUser.setProviderId(providerId);
                     newUser.setAvatarUrl(avatar);

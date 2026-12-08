@@ -1,6 +1,8 @@
 {
   "name": "fahmak-alena-frontend",
   "version": "0.0.0",
+  "author": "Youssef Hassan (https://github.com/youssef50505)",
+  "license": "MIT",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

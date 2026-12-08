@@ -19,7 +19,13 @@
 	</licenses>
 	<developers>
 		<developer>
+<<<<<<< Updated upstream
 			<name>Youssef Hassan</name>
+=======
+			<id>youssef50505</id>
+			<name>Youssef Hassan</name>
+			<url>https://github.com/youssef50505</url>
+>>>>>>> Stashed changes
 		</developer>
 	</developers>
 	<scm>

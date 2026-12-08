@@ -105,6 +105,10 @@ Cypress end-to-end specs are in `frontend/cypress/e2e/`; they need both apps run
 - **The production build was not verified here.** `ng build` needs more memory than the 2 GB machine used for this pass had, so the portal was verified through its test suite rather than a built bundle, and no screenshots are included.
 - **Third-party keys.** Google/Facebook sign-in, ZegoCloud video rooms, Stripe payments and the AI assistant each need their own credentials before those features work end to end.
 
+## UI conventions
+
+- No emoji in the interface, ever. Icons are inline SVG with `aria-hidden="true"`, so they scale with their container and carry no font dependency.
+
 ## Author
 
 Youssef Hassan.
@@ -121,11 +125,11 @@ Everything here was run on 2026-12-08 against this commit. The machine had JDK 2
 
 ```bash
 cd backend
-mvn -B verify      # 43 tests, then the jar
+mvn -B verify      # 49 tests, then the jar
 java -jar target/alena-backend-0.0.1-SNAPSHOT.jar
 ```
 
-The suite runs on an in-memory H2 database in PostgreSQL mode, so it needs no local PostgreSQL, no Docker and no Redis: `src/test/resources/application-test.properties` sets the datasource, the schema and a test-only signing key. 43 tests, 0 failures; `mvn -B verify` takes about 42 s on one vCPU.
+The suite runs on an in-memory H2 database in PostgreSQL mode, so it needs no local PostgreSQL, no Docker and no Redis: `src/test/resources/application-test.properties` sets the datasource, the schema and a test-only signing key. 49 tests, 0 failures; `mvn -B verify` takes about 42 s on one vCPU.
 
 `/actuator/health` is exposed for a load balancer or container healthcheck, and SIGTERM drains in-flight requests (`server.shutdown=graceful`, 20 s). Every value comes from the environment: `DB_URL`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `JPA_DDL_AUTO`, `CORS_ALLOWED_ORIGINS`, `OPENAI_API_KEY`, `STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET`, `ZEGOCLOUD_APP_ID`, `ZEGOCLOUD_SERVER_SECRET`. There is no default for `JWT_SECRET` or `DB_PASSWORD`, so the app cannot start with a secret compiled in. `.env.example` lists the names.
 

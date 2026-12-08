@@ -49,7 +49,7 @@ scripts/     run.bat to start backend and frontend together on Windows
 
 ## Run it locally
 
-Requirements: JDK 17 or newer, Node.js 20 or newer, and PostgreSQL plus Redis. The quickest way to get the two services is:
+Requirements: JDK 21, Node.js 20 or newer, and PostgreSQL plus Redis. The quickest way to get the two services is:
 
 ```bash
 cd devops
@@ -60,10 +60,12 @@ docker compose up -d postgres redis
 
 ```bash
 cd backend
+export DB_URL=jdbc:postgresql://localhost:5432/fahmak_alena DB_USER=root DB_PASSWORD=password
+export JWT_SECRET=$(openssl rand -base64 32)
 ./mvnw spring-boot:run
 ```
 
-It listens on `http://localhost:8080` and connects to PostgreSQL on `localhost:5432/fahmak_alena`. Redis is used for caching, so the cache-backed endpoints need it running.
+The first line is the database the compose file above creates, and `jwt.secret` has no default, so the exports are required. It listens on `http://localhost:8080` and connects to PostgreSQL on `localhost:5432/fahmak_alena`. Redis is used for caching, so the cache-backed endpoints need it running.
 
 ### Portal
 

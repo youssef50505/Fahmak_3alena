@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ImmersiveHubService } from '../../core/services/immersive-hub.service';
 import { ImmersiveSession, Peer } from '../../core/models/immersive-hub.model';
@@ -13,6 +13,7 @@ interface TranscriptItem {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './immersive-hub.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './immersive-hub.component.css'
 })
 export class ImmersiveHubComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CourseService } from '../../core/services/course.service';
@@ -9,6 +9,7 @@ import { Course } from '../../core/models/course.model';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './course-details.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './course-details.component.css'
 })
 export class CourseDetailsComponent implements OnInit {

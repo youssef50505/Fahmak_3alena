@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { GamificationService } from '../../core/services/gamification.service';
@@ -7,6 +7,7 @@ import { GamificationService } from '../../core/services/gamification.service';
   selector: 'app-leaderboard',
   standalone: true,
   imports: [CommonModule, RouterModule],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="max-w-7xl mx-auto space-y-6 pb-12 animate-fade-in">
       <div class="flex justify-between items-center mb-6">

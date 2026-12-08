@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { SubscriptionService } from '../../core/services/subscription.service';
 
@@ -6,6 +6,7 @@ import { SubscriptionService } from '../../core/services/subscription.service';
   selector: 'app-pricing',
   standalone: true,
   imports: [],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './pricing.component.html'
 })
 export class PricingComponent {

@@ -1,13 +1,11 @@
-import '@analogjs/vite-plugin-angular/setup-vitest';
-
 import { afterEach, vi } from 'vitest';
 import { getTestBed } from '@angular/core/testing';
 import { BrowserTestingModule, platformBrowserTesting } from '@angular/platform-browser/testing';
 
-// The Vitest setup shipped with @analogjs/vite-plugin-angular 2.x patches the
-// test functions but does not initialise the Angular test environment itself,
-// so every TestBed call failed with "Need to call TestBed.initTestEnvironment()".
-// The guard keeps the initialisation to once per worker process.
+// @analogjs/vite-plugin-angular 3.x initialises the Angular test environment
+// itself, so this file only adds the pieces jsdom lacks and the Jasmine-era
+// helpers the older specs still use. The guard keeps the initialisation to
+// once per worker process.
 const globalWithFlag = globalThis as typeof globalThis & { __angularTestBedReady?: boolean };
 
 if (!globalWithFlag.__angularTestBedReady) {

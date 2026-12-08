@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChildren, QueryList, inject, PLATFORM_ID, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ElementRef, ViewChildren, QueryList, inject, PLATFORM_ID, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
 import { Router } from '@angular/router';
@@ -14,6 +14,7 @@ import gsap from 'gsap';
   standalone: true,
   imports: [StudentProfileModalComponent],
   templateUrl: './instructor-dashboard.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './instructor-dashboard.component.css'
 })
 export class InstructorDashboardComponent implements OnInit, OnDestroy, AfterViewInit {

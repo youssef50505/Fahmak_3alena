@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AssessmentService } from '../../core/services/assessment.service';
 import { Quiz, Question, AssessmentSubmissionResponse, CheatEvent } from '../../core/models/assessment.model';
@@ -11,6 +11,7 @@ import { Subscription } from 'rxjs';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './adaptive-assessment.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './adaptive-assessment.component.css'
 })
 export class AdaptiveAssessmentComponent implements OnInit, OnDestroy {

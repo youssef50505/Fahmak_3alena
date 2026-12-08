@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, viewChild, AfterViewInit, signal, computed, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, ElementRef, viewChild, AfterViewInit, signal, computed, Inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, CurrencyPipe, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { CourseService } from '../../core/services/course.service';
@@ -10,6 +10,7 @@ import { gsap } from 'gsap';
   standalone: true,
   imports: [CommonModule, FormsModule, CurrencyPipe],
   templateUrl: './course-management.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./course-management.component.css']
 })
 export class CourseManagementComponent implements OnInit, AfterViewInit {

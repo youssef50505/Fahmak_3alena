@@ -111,3 +111,34 @@ Youssef Hassan.
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Run and deploy (production)
+
+Everything here was run on 2026-12-08 against this commit. The machine had JDK 21 (Temurin 21.0.13.1), Maven 3.9.9 and Node 22.23.5, and only 2 GB of RAM.
+
+**Backend.**
+
+```bash
+cd backend
+mvn -B verify      # 43 tests, then the jar
+java -jar target/alena-backend-0.0.1-SNAPSHOT.jar
+```
+
+The suite runs on an in-memory H2 database in PostgreSQL mode, so it needs no local PostgreSQL, no Docker and no Redis: `src/test/resources/application-test.properties` sets the datasource, the schema and a test-only signing key. 43 tests, 0 failures; `mvn -B verify` takes about 42 s on one vCPU.
+
+`/actuator/health` is exposed for a load balancer or container healthcheck, and SIGTERM drains in-flight requests (`server.shutdown=graceful`, 20 s). Every value comes from the environment: `DB_URL`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `JPA_DDL_AUTO`, `CORS_ALLOWED_ORIGINS`, `OPENAI_API_KEY`, `STRIPE_API_KEY`, `STRIPE_WEBHOOK_SECRET`, `ZEGOCLOUD_APP_ID`, `ZEGOCLOUD_SERVER_SECRET`. There is no default for `JWT_SECRET` or `DB_PASSWORD`, so the app cannot start with a secret compiled in. `.env.example` lists the names.
+
+**Frontend.**
+
+```bash
+cd frontend
+npm ci
+npm test                       # 16 files, 63 tests
+NG_BUILD_MAX_WORKERS=2 npm run build
+```
+
+Production build: 482.15 kB initial, 123.61 kB transferred, 26 s. The worker cap matters on a small machine: without it the build is killed by the OOM killer on 2 GB of RAM, with it the build fits.
+
+**Container.** `backend/Dockerfile` and `frontend/Dockerfile` build the two halves; the portal image serves the browser bundle from nginx and proxies `/api` to the backend, with `/healthz` for a healthcheck. `devops/docker-compose.yml` already describes the local stack. Docker is not installed on the machine where this section was verified, so the images were not built here.
+
+**CI.** `.github/workflows/backend-ci.yml` runs `mvn -B verify`; `frontend-ci.yml` runs `npm ci`, `npm test` and the production build, all on `ubuntu-latest` with the free setup actions.

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ElementRef, viewChild, effect, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, viewChild, effect, Inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
@@ -10,6 +10,7 @@ import { environment } from '../../../environments/environment';
   standalone: true,
   imports: [],
   templateUrl: './virtual-classroom.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './virtual-classroom.component.css'
 })
 export class VirtualClassroomComponent implements OnInit, OnDestroy {

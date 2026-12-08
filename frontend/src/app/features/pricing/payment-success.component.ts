@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-payment-success',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="min-h-screen bg-gray-50 flex items-center justify-center p-8">
       <div class="bg-white p-10 rounded-3xl shadow-xl max-w-md text-center border border-gray-200">

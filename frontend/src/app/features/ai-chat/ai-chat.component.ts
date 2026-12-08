@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ElementRef, viewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, ElementRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AiService, ChatMessage } from '../../core/services/ai.service';
@@ -10,6 +10,7 @@ import { Subscription } from 'rxjs';
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './ai-chat.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [`
     .markdown-body {
       white-space: pre-wrap;

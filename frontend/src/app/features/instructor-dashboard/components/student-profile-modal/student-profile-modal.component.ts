@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, OnInit, AfterViewInit, ElementRef, ViewChild, input } from '@angular/core';
+import { Component, EventEmitter, Output, OnInit, AfterViewInit, ElementRef, ViewChild, input, ChangeDetectionStrategy } from '@angular/core';
 
 import { StudentProgress } from '../../../../core/models/instructor.model';
 import gsap from 'gsap';
@@ -8,6 +8,7 @@ import gsap from 'gsap';
   standalone: true,
   imports: [],
   templateUrl: './student-profile-modal.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './student-profile-modal.component.css'
 })
 export class StudentProfileModalComponent implements OnInit, AfterViewInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ElementRef, viewChild, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, ElementRef, viewChild, AfterViewInit, Inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, DatePipe, isPlatformBrowser } from '@angular/common';
 import { InstructorService } from '../../core/services/instructor.service';
 import { IntegrityReportResponse } from '../../core/models/instructor.model';
@@ -9,6 +9,7 @@ import { gsap } from 'gsap';
   standalone: true,
   imports: [CommonModule, DatePipe],
   templateUrl: './instructor-integrity.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./instructor-integrity.component.css']
 })
 export class InstructorIntegrityComponent implements OnInit, AfterViewInit {

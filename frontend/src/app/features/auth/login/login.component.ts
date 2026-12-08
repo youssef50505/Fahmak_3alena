@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, signal, computed, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, AfterViewInit, signal, computed, Inject, PLATFORM_ID, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, TitleCasePipe, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
@@ -11,6 +11,7 @@ import gsap from 'gsap';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule, TitleCasePipe],
   templateUrl: './login.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './login.component.css'
 })
 export class LoginComponent implements AfterViewInit {

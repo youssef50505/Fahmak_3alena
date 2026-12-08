@@ -1,4 +1,4 @@
-import { Component, OnInit, DestroyRef, inject } from '@angular/core';
+import { Component, OnInit, DestroyRef, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from "@angular/router";
 import { FormsModule } from '@angular/forms';
@@ -10,6 +10,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
   standalone: true,
   imports: [CommonModule, RouterLink, FormsModule],
   templateUrl: './accessibility-preferences.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './accessibility-preferences.component.css'
 })
 export class AccessibilityPreferencesComponent implements OnInit {

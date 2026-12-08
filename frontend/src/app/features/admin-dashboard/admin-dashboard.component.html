@@ -43,7 +43,7 @@
         <span class="px-2 py-1 bg-emerald-50 text-emerald-600 text-[10px] font-bold rounded-full border border-emerald-200 animate-pulse">Live</span>
       </div>
       <p class="text-sm text-gray-500">System Uptime</p>
-      <p class="text-3xl font-extrabold text-gray-900 mt-1">{{ (dashboardData?.systemStats?.systemUptime | number:'1.2-2') || '...' }}%</p>
+      <p class="text-3xl font-extrabold text-gray-900 mt-1">{{ ($safeNavigationMigration(dashboardData?.systemStats?.systemUptime) | number:'1.2-2') || '...' }}%</p>
       <p class="text-sm text-gray-500 mt-2">Stable</p>
     </div>
     <div class="bg-white rounded-xl border border-gray-100 p-6 shadow-sm hover:shadow-md transition-shadow">

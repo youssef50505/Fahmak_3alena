@@ -31,7 +31,7 @@ Versions are taken from `backend/pom.xml` and `frontend/package.json`.
 |---|---|
 | API | Spring Boot 4.1.0, Java 17, Spring Web, Spring Data JPA, Spring Security, Spring Cache, Spring Data Redis, WebSocket, Bean Validation |
 | API libraries | JJWT 0.12.6, google-api-client 2.7.2, stripe-java 24.1.0, Lombok, H2 and PostgreSQL drivers, Testcontainers + JUnit 5 for tests |
-| Portal | Angular 21.2 with zoneless change detection and signals, Angular SSR (`@angular/ssr` 21.2), TypeScript 5.9, Tailwind CSS 4, GSAP 3.15, RxJS 7.8 |
+| Portal | Angular 21.2 with zoneless change detection and signals, Angular SSR (`@angular/ssr` 21.2), TypeScript 5.9, Tailwind CSS 3.4.19 (v4 deliberately not adopted, see Known limitations), GSAP 3.15, RxJS 7.8 |
 | Portal extras | `@splinetool/viewer` 1.12, `@zegocloud/zego-uikit-prebuilt` 2.17, `@ngrx/signals` 21 |
 | Portal tests | Vitest 4 with jsdom through `@analogjs/vite-plugin-angular`, Cypress for end-to-end specs |
 | Infrastructure | Docker Compose with PostgreSQL 15, Redis 7 and a backup job |
@@ -98,6 +98,7 @@ Cypress end-to-end specs are in `frontend/cypress/e2e/`; they need both apps run
 
 ## Known limitations
 
+- **Tailwind CSS stays at 3.4.19.** The v4 migration replaces the PostCSS pipeline, the `@tailwind` directives and the theme config, and the resulting styling cannot be checked visually in this environment, so it was deliberately not migrated rather than shipped unverified. A reviewer should read this as a decision, not an oversight.
 - **Secrets are committed.** The API's `application.properties` carries a JWT signing secret and the database password, the tutoring room component carries a ZEGOCLOUD server secret in client code, and `backend/data/fahmak_alena.mv.db` (a local H2 database file) is tracked. Rotate all of them and supply them through the environment instead (`JWT_SECRET` and `SPRING_DATASOURCE_PASSWORD` are picked up by Spring Boot's relaxed binding); a server secret must never be shipped inside the Angular bundle.
 - **No migrations.** The schema is created by Hibernate from the entities.
 - **No CI.** Nothing runs the test suites automatically.

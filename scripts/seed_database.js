@@ -35,10 +35,10 @@ async function fetchApi(endpoint, options = {}, cookies = '') {
 }
 
 async function seedDatabase() {
-    console.log("🚀 Starting Data Seeding Process...");
+    console.log("Starting Data Seeding Process...");
 
     // 1. Instructors
-    console.log("👨‍🏫 Registering Instructors...");
+    console.log("‍Registering Instructors...");
     const instructors = [
         {
             firstName: "Dr. Ahmed", lastName: "Khalil", email: "ahmed@fahmak.com", password: "Password@123", role: "INSTRUCTOR"
@@ -62,11 +62,11 @@ async function seedDatabase() {
         }
         let instId = data.id || data.userId || 1;
         instructorCookiesMap[inst.email] = { cookies, id: instId };
-        console.log(`✅ Instructor Ready: ${inst.firstName} ${inst.lastName}`);
+        console.log(`Instructor Ready: ${inst.firstName} ${inst.lastName}`);
     }
 
     // 2. Student
-    console.log("👨‍🎓 Registering Student...");
+    console.log("‍Registering Student...");
     const studentReq = {
         firstName: "Youssef", lastName: "Ahmed", email: "youssef@fahmak.com", password: "Password@123", role: "STUDENT"
     };
@@ -81,10 +81,10 @@ if (stuStatus !== 201 && stuStatus !== 200) {
     studentCookies = loginRes.cookies;
 }
 let studentId = studentRes.id || studentRes.userId || 2;
-console.log(`✅ Student Ready: ${studentReq.firstName} ${studentReq.lastName} (ID: ${studentId})`);
+console.log(`Student Ready: ${studentReq.firstName} ${studentReq.lastName} (ID: ${studentId})`);
 
 // 3. Realistic Courses
-console.log("📚 Creating Real English Courses...");
+console.log("Creating Real English Courses...");
 const coursesToCreate = [
     {
         title: "Fundamentals of Web App Development using Angular",
@@ -157,27 +157,27 @@ for (const course of coursesToCreate) {
     }, instCookies);
     if (createdCourse && createdCourse.id) {
         createdCourses.push(createdCourse);
-        console.log(`   - 📚 Created: ${createdCourse.title}`);
+        console.log(`   - Created: ${createdCourse.title}`);
     }
 }
 
 // 4. Enroll Student
-console.log("📝 Enrolling Student in Courses...");
+console.log("Enrolling Student in Courses...");
 for (const course of createdCourses) {
     await fetchApi(`/courses/${course.id}/enroll`, { method: 'POST' }, studentCookies);
 }
-console.log(`✅ Student enrolled in ${createdCourses.length} courses.`);
+console.log(`Student enrolled in ${createdCourses.length} courses.`);
 
 // 5. XP Awarding
-console.log("🏆 Awarding XP to Student...");
+console.log("Awarding XP to Student...");
 const ahmedCookies = instructorCookiesMap["ahmed@fahmak.com"].cookies;
 await fetchApi(`/gamification/users/${studentId}/award`, {
     method: 'POST',
     body: JSON.stringify({ xpAmount: 1500, reason: "Completing outstanding projects" })
 }, ahmedCookies);
-console.log(`✅ 1500 XP Awarded.`);
+console.log(`1500 XP Awarded.`);
 
-console.log("🎉 Seeding Completed Successfully! Your database is now fresh and realistic.");
+console.log("Seeding Completed Successfully! Your database is now fresh and realistic.");
 }
 
 seedDatabase();

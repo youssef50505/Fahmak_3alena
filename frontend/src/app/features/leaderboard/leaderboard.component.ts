@@ -29,11 +29,11 @@ import { GamificationService } from '../../core/services/gamification.service';
                 <div class="flex items-center gap-4">
                   <div class="w-8 flex justify-center">
                     @if (i === 0) {
-                      <span class="text-2xl">🥇</span>
+                      <span class="font-bold text-amber-600 text-lg">1</span>
                     } @else if (i === 1) {
-                      <span class="text-2xl">🥈</span>
+                      <span class="font-bold text-gray-500 text-lg">2</span>
                     } @else if (i === 2) {
-                      <span class="text-2xl">🥉</span>
+                      <span class="font-bold text-amber-800 text-lg">3</span>
                     } @else {
                       <span class="font-bold text-gray-400 text-lg">{{ i + 1 }}</span>
                     }

@@ -46,7 +46,7 @@ public class DatabaseSeeder implements CommandLineRunner {
             return;
         }
 
-        System.out.println("🚀 Starting FULL database seeding in English...");
+        System.out.println("Starting FULL database seeding in English...");
 
         BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
         String pass = encoder.encode("password123");
@@ -277,6 +277,6 @@ public class DatabaseSeeder implements CommandLineRunner {
         is.setCurrentTranscriptIndex(5);
         em.persist(is);
 
-        System.out.println("✅ All Database Tables Successfully Seeded with English Data!");
+        System.out.println("All Database Tables Successfully Seeded with English Data!");
     }
 }

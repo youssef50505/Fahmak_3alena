@@ -52,7 +52,7 @@ import { GamificationProfile } from '../../core/models/gamification.model';
           
           @if (!profile.badges || profile.badges.length === 0) {
             <div class="bg-gray-50 text-gray-500 rounded-xl p-8 text-center border border-gray-100 border-dashed">
-              <div class="text-4xl mb-3 opacity-50">🏆</div>You haven't unlocked any badges yet. Keep learning!
+              <div class="mb-3 opacity-50 flex justify-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-8 h-8" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M17 5h3a3 3 0 0 1-3 3M7 5H4a3 3 0 0 0 3 3"/></svg></div>You haven't unlocked any badges yet. Keep learning!
             </div>
           } @else {
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
@@ -92,7 +92,7 @@ import { GamificationProfile } from '../../core/models/gamification.model';
                 <div class="w-full min-h-[480px] bg-indigo-50 flex flex-col items-center justify-center p-4 relative flex-1">
                   <div class="mb-4 text-xl font-bold text-indigo-900">
                     @if (sudokuSolved) {
-                      Puzzle Solved! 🎉 Brilliant!
+                      Puzzle Solved! Brilliant!
                     } @else {
                       Fill in the missing numbers
                     }
@@ -154,7 +154,7 @@ import { GamificationProfile } from '../../core/models/gamification.model';
                 <div class="w-full min-h-[480px] bg-emerald-50 flex flex-col items-center justify-center p-6 relative flex-1">
                   <div class="mb-4 text-xl font-bold text-emerald-900">
                     @if (matchedPairs === 6) {
-                      You Won! Brilliant Memory! 🏆
+                      You Won! Brilliant Memory!
                     } @else {
                       Pairs Found: {{ matchedPairs }}/6
                     }
@@ -313,8 +313,9 @@ export class AchievementsComponent implements OnInit, OnDestroy {
 
   // --- Memory Game Logic ---
   initMemoryGame() {
-    const emojis = ['🚀', '🧠', '💡', '🎮', '🏆', '🎯', '🚀', '🧠', '💡', '🎮', '🏆', '🎯'];
-    this.cards = emojis.sort(() => Math.random() - 0.5).map((emoji, id) => ({
+    // Card faces are letters, not emoji: the house style bans emoji in the UI.
+    const faces = ['A', 'B', 'C', 'D', 'E', 'F', 'A', 'B', 'C', 'D', 'E', 'F'];
+    this.cards = faces.sort(() => Math.random() - 0.5).map((emoji, id) => ({
       id, emoji, flipped: false, matched: false
     }));
     this.matchedPairs = 0;

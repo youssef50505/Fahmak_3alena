@@ -77,7 +77,7 @@ describe('LoginComponent', () => {
   it('should show loading and call login on valid submit', () => {
     component.email.set('test@test.com');
     component.password.set('password123');
-    authServiceSpy.login.mockReturnValue(of({ token: '123', user: { role: 'STUDENT' } }));
+    authServiceSpy.login.mockReturnValue(of({ token: '123', role: 'STUDENT' }));
 
     component.onSubmit();
 
@@ -116,7 +116,7 @@ describe('LoginComponent', () => {
 
   it('should handle google login successfully', () => {
     component.activeModule.set('INSTRUCTOR');
-    authServiceSpy.loginWithGoogle.mockReturnValue(of({ token: '123', user: { role: 'INSTRUCTOR' } }));
+    authServiceSpy.loginWithGoogle.mockReturnValue(of({ token: '123', role: 'INSTRUCTOR' }));
     
     component.handleGoogleLogin('google-token');
 
@@ -127,7 +127,7 @@ describe('LoginComponent', () => {
   it('should handle admin routing', () => {
     component.email.set('test@test.com');
     component.password.set('password123');
-    authServiceSpy.login.mockReturnValue(of({ token: '123', user: { role: 'ADMIN' } }));
+    authServiceSpy.login.mockReturnValue(of({ token: '123', role: 'ADMIN' }));
 
     component.onSubmit();
     expect(router.navigate).toHaveBeenCalledWith(['/admin']);

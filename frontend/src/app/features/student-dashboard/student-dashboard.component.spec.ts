@@ -48,7 +48,7 @@ describe('StudentDashboardComponent', () => {
   });
 
   it('should handle user details correctly', () => {
-    currentUserSubject.next({ user: { id: 1, firstName: 'Jane', lastName: 'Doe' } });
+    currentUserSubject.next({ id: 1, userId: 1, firstName: 'Jane', lastName: 'Doe' });
     
     fixture.detectChanges();
     

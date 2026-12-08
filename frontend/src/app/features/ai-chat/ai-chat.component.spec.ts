@@ -42,7 +42,7 @@ describe('AiChatComponent', () => {
   });
 
   it('should update username from auth service', () => {
-    currentUserSubject.next({ user: { firstName: 'Alice', lastName: 'Smith' } });
+    currentUserSubject.next({ firstName: 'Alice', lastName: 'Smith' });
     fixture.detectChanges();
     
     expect(component.userName).toEqual('Alice Smith');
@@ -107,7 +107,7 @@ describe('AiChatComponent', () => {
   });
 
   it('should clear chat when confirmed', () => {
-    spyOn(window, 'confirm').and.returnValue(true);
+    vi.stubGlobal('confirm', vi.fn(() => true));
     
     component.messages.push({ id: '2', sender: 'user', text: 'Hi', timestamp: new Date() });
     expect(component.messages.length).toBe(2);
@@ -118,7 +118,7 @@ describe('AiChatComponent', () => {
   });
 
   it('should not clear chat when cancelled', () => {
-    spyOn(window, 'confirm').and.returnValue(false);
+    vi.stubGlobal('confirm', vi.fn(() => false));
     
     component.messages.push({ id: '2', sender: 'user', text: 'Hi', timestamp: new Date() });
     

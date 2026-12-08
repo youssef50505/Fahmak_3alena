@@ -110,7 +110,7 @@ describe('RegisterComponent', () => {
     component.activeModule.set('STUDENT');
     component.agreeTerms.set(true);
 
-    authServiceSpy.register.mockReturnValue(of({ message: 'Success' }));
+    authServiceSpy.register.mockReturnValue(of(null));
 
     component.onSubmit();
 
@@ -156,7 +156,7 @@ describe('RegisterComponent', () => {
   });
 
   it('should handle google login successfully', () => {
-    authServiceSpy.loginWithGoogle.mockReturnValue(of({ token: '123', user: { role: 'INSTRUCTOR' } }));
+    authServiceSpy.loginWithGoogle.mockReturnValue(of({ token: '123', role: 'INSTRUCTOR' }));
     
     component.handleGoogleLogin('google-token');
 

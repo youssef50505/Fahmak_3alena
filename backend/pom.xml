@@ -18,7 +18,9 @@
 		<license/>
 	</licenses>
 	<developers>
-		<developer/>
+		<developer>
+			<name>Youssef Hassan</name>
+		</developer>
 	</developers>
 	<scm>
 		<connection/>

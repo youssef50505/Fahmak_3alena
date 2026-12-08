@@ -7,9 +7,9 @@ This document serves as the internal memory and comprehensive analysis of the **
 - **Description:** A modern, AI-powered learning platform offering personalized learning paths, adaptive assessments, gamification, immersive video classrooms, and role-based dashboards (Student, Instructor, Admin).
 - **Core Philosophy:** Clean, modern UI (glassmorphism/premium feel) backed by a robust and highly modular backend.
 - **Key Accounts:**
-  - Student: `omar.student@fahmak.com` / `password123`
-  - Instructor: `ahmed.instructor@fahmak.com` / `password123`
-  - Admin: `admin@fahmak.com` / `password123`
+  - Student: `omar.student@fahmak.com` / *(SEED_PASSWORD)*
+  - Instructor: `ahmed.instructor@fahmak.com` / *(SEED_PASSWORD)*
+  - Admin: `admin@fahmak.com` / *(SEED_PASSWORD)*
 
 ## 2. Infrastructure & Environment
 - **Backend:** Runs on `http://localhost:8080`. Requires Java 17+. Run via `./mvnw spring-boot:run`.

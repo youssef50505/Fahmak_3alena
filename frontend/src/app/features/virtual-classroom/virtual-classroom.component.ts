@@ -3,6 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 import { Subscription } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-virtual-classroom',
@@ -14,8 +15,6 @@ import { Subscription } from 'rxjs';
 export class VirtualClassroomComponent implements OnInit, OnDestroy {
   zegoContainer = viewChild<ElementRef>('zegoContainer');
 
-  private readonly APP_ID = 52259796;
-  private readonly SERVER_SECRET = '***REMOVED***';
 
   roomID: string = 'fahmak-classroom-001';
   userID: string = '';
@@ -69,13 +68,8 @@ export class VirtualClassroomComponent implements OnInit, OnDestroy {
     try {
       const { ZegoUIKitPrebuilt } = await import('@zegocloud/zego-uikit-prebuilt');
 
-      const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
-        this.APP_ID,
-        this.SERVER_SECRET,
-        this.roomID,
-        this.userID,
-        this.userName
-      );
+      const kitToken = await this.fetchKitToken();
+      if (!kitToken) return;
 
       this.zegoInstance = ZegoUIKitPrebuilt.create(kitToken);
 
@@ -99,4 +93,28 @@ export class VirtualClassroomComponent implements OnInit, OnDestroy {
   private generateUserID(): string {
     return 'user_' + Math.random().toString(36).substring(2, 10);
   }
+  /**
+   * A ZEGOCLOUD Kit Token must be signed on the server. This asks the backend
+   * (environment.zegoTokenEndpoint) for one; the ServerSecret never reaches the browser.
+   */
+  private async fetchKitToken(): Promise<string | null> {
+    const endpoint = environment.zegoTokenEndpoint;
+    if (!endpoint) {
+      console.error('[ZegoCloud] environment.zegoTokenEndpoint is not configured');
+      return null;
+    }
+    const params = new URLSearchParams({
+      roomID: this.roomID,
+      userID: this.userID,
+      userName: this.userName
+    });
+    const res = await fetch(`${endpoint}?${params.toString()}`, { credentials: 'include' });
+    if (!res.ok) {
+      console.error('[ZegoCloud] token endpoint failed with status', res.status);
+      return null;
+    }
+    const data = await res.json();
+    return data?.token ?? null;
+  }
+
 }
